@@ -74,7 +74,12 @@ def load_annotations(raw_dir, name):
         x2, y2 = min(scene.width, math.ceil(x + w)), min(scene.height, math.ceil(y + h))
         if x2 <= x1 or y2 <= y1:
             continue
-        text = " ".join(unicodedata.normalize("NFC", row["transcription"] or "").split())
+        raw_text = row.get("transcription")
+        if raw_text is None and isinstance(row.get("attributes"), dict):
+            raw_text = row["attributes"].get("transcription")
+        if raw_text is None:
+            raw_text = row.get("text") or row.get("label") or ""
+        text = " ".join(unicodedata.normalize("NFC", str(raw_text)).split())
         if not text.strip("#"):
             text = ""  # illegible text still supplies a detector target
         labels[(row["image_id"], x1, y1, x2, y2)].add(text)

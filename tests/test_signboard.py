@@ -21,6 +21,9 @@ def test_split_drive_archive_and_bilingual_training_data(tmp_path):
         for i in ids
     ]
     rows.append({"image_id": ids[0], "bbox": [60, 0, 20, 20], "transcription": "###"})
+    rows.append(
+        {"image_id": ids[0], "bbox": [60, 20, 15, 10]}
+    )  # missing transcription -> detector only
     nested = io.BytesIO()
     with ZipFile(nested, "w") as inner:
         for i in ids:
@@ -44,7 +47,7 @@ def test_split_drive_archive_and_bilingual_training_data(tmp_path):
         [first, second],
     )
     assert report["unique_images"] == 1 and report["duplicate_images"] == 1
-    assert report["word"]["unreadable_regions"] == 1
+    assert report["word"]["unreadable_regions"] == 2
     for level in ("word", "line"):
         assert [v[1:] for v in read_labels(out / level / "ocr")] == [(text, "vin__a")]
         assert (out / level / "yolo/train.txt").read_text().strip() == "./train/images/vin__a.jpg"
