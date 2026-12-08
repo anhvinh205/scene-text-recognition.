@@ -1,0 +1,5 @@
+format: signboardtext
+raw_dir: data/signboardtext
+out_dir: data/signboard
+seed: 0
+split: { val: 0.15, test: 0.15 }

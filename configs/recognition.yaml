@@ -1,0 +1,10 @@
+data_dir: data/signboard/word/ocr
+weights: data/signboardtext/vgg_seq2seq.pth
+seed: 0
+train:
+  epochs: 20
+  batch_size: 16
+  lr: 0.00005
+  num_workers: 0
+  early_stopping_patience: 4
+  out_dir: runs/signboard/recognition

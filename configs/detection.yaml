@@ -1,0 +1,14 @@
+model: yolo26m.pt
+data: data/signboard/word/yolo/data.yaml
+epochs: 80
+imgsz: 960
+patience: 15
+batch: 4
+cache: false
+seed: 0
+project: runs/signboard/detect
+name: train
+tracking:
+  enabled: false
+  uri: sqlite:///mlflow.db
+  experiment_name: signboard-detection

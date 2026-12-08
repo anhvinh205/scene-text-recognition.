@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      PIPELINE_CONFIG: configs/signboard/pipeline.yaml
+      MAX_UPLOAD_MB: "10"
+      SCENETEXT_API_KEY: ${SCENETEXT_API_KEY:?Set SCENETEXT_API_KEY before starting the API}
+    volumes:
+      - ./runs:/app/runs:ro      # trained weights (best.pt files)
+      - ./data/signboardtext/vgg_seq2seq.pth:/app/data/signboardtext/vgg_seq2seq.pth:ro
+    restart: unless-stopped

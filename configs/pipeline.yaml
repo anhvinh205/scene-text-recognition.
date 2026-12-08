@@ -1,0 +1,7 @@
+detector_weights: runs/signboard/detect/train/weights/best.pt
+recognizer_weights: runs/signboard/recognition/best.pt
+det_conf: 0.25
+det_imgsz: 960
+crop_padding: 0.05
+device: auto
+case_sensitive_eval: true
